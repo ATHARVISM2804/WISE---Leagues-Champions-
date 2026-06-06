@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ================================================================
+   WISA — shared base styles (linked on every page)
+   ================================================================ */
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  background: #000;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ---- ScrollReveal base styles ---- */
+.scroll-reveal {
+  margin: 0;
+}
+
+.scroll-reveal-text {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.word {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* ---- Arrow button (horizontal) fly animation ---- */
+@keyframes flyOutRight {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes flyInLeft {
+  0% {
+    transform: translateX(-250%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-fly-out {
+  animation: flyOutRight 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fly-in {
+  animation: flyInLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ---- Nav text (vertical) fly animation ---- */
+@keyframes flyOutUp {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-150%);
+  }
+}
+
+@keyframes flyInUp {
+  0% {
+    transform: translateY(150%);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-fly-out-up {
+  animation: flyOutUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fly-in-up {
+  animation: flyInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* WISA wordmark */
+.wisa-mark {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Subtle striped media / model placeholder */
+.wisa-placeholder {
+  background-color: #0c0c0c;
+  background-image: repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 11px);
+}
+
+/* Live pulse dot */
+@keyframes wisaPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.wisa-pulse {
+  animation: wisaPulse 1.4s ease-in-out infinite;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-fly-out,
+  .animate-fly-in,
+  .animate-fly-out-up,
+  .animate-fly-in-up {
+    animation: none !important;
+  }
+}
+
+/* ---- image-slot: make the empty drop affordance legible on dark cards ---- */
+image-slot::part(frame) {
+  background-color: #0c0c0c;
+  background-image: repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 11px);
+}
